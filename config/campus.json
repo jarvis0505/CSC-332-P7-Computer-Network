@@ -1,0 +1,32 @@
+{
+  "block": "172.16.0.0/20",
+  "links": {"r1_r2": "172.16.6.0/30", "isp": "192.0.2.0/30", "internet_loopback": "198.51.100.1/32"},
+  "vlans": [
+    {"vlan": 10, "name": "Staff", "hosts": 100},
+    {"vlan": 20, "name": "Students", "hosts": 500},
+    {"vlan": 30, "name": "Labs", "hosts": 180},
+    {"vlan": 40, "name": "Private", "hosts": 50},
+    {"vlan": 50, "name": "WiFi", "hosts": 250},
+    {"vlan": 60, "name": "Services", "hosts": 25}
+  ],
+  "buildings": {"A": [10, 40, 60], "B": [20, 30, 50]},
+  "servers": [
+    {"name": "Private-SRV", "role": "private", "vlan": 40, "host": 2, "fqdn": "files.campus.test"},
+    {"name": "DNS-SRV", "role": "dns", "vlan": 60, "host": 2, "fqdn": "dns.campus.test"},
+    {"name": "WEB-SRV", "role": "web", "vlan": 60, "host": 3, "fqdn": "www.campus.test"},
+    {"name": "MAIL-SRV", "role": "mail", "vlan": 60, "host": 4, "fqdn": "mail.campus.test"}
+  ],
+  "acl": {"restricted": [20, 50], "protected": [10, 40]},
+  "wifi": {"ssid": "CampusWiFi", "vlan": 50},
+  "ports": {
+    "router_isp": "GigabitEthernet0/0",
+    "router_trunk": "GigabitEthernet0/1",
+    "router_peer": "GigabitEthernet0/2",
+    "core_uplink": "GigabitEthernet0/1",
+    "core_access_trunks": {"A": ["FastEthernet0/23", "FastEthernet0/24"], "B": ["FastEthernet0/24"]},
+    "access": {
+      "A": {"FastEthernet0/1": 10, "FastEthernet0/2": 40, "FastEthernet0/3": 60, "FastEthernet0/4": 60, "FastEthernet0/5": 60},
+      "B": {"FastEthernet0/1": 20, "FastEthernet0/2": 30, "FastEthernet0/3": 50}
+    }
+  }
+}

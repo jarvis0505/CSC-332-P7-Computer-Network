@@ -1,0 +1,14 @@
+# Servers (static addressing)
+Private-SRV: ip 172.16.4.130 mask 255.255.255.192 gateway 172.16.4.129 dns 172.16.4.194 role private
+DNS-SRV: ip 172.16.4.194 mask 255.255.255.224 gateway 172.16.4.193 dns 172.16.4.194 role dns
+WEB-SRV: ip 172.16.4.195 mask 255.255.255.224 gateway 172.16.4.193 dns 172.16.4.194 role web
+MAIL-SRV: ip 172.16.4.196 mask 255.255.255.224 gateway 172.16.4.193 dns 172.16.4.194 role mail
+
+# DNS A records
+files.campus.test -> 172.16.4.130
+dns.campus.test -> 172.16.4.194
+www.campus.test -> 172.16.4.195
+mail.campus.test -> 172.16.4.196
+
+# Clients: DHCP on Staff-PC, Student-PC, Lab-PC and Wifi-Tablet
+# Access point: SSID CampusWiFi, WPA2-PSK, bridged to VLAN 50

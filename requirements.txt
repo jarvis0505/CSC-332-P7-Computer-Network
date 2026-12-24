@@ -1,0 +1,2 @@
+cryptography>=42      # make_cert.py only
+matplotlib>=3.8       # experiment graphs only
