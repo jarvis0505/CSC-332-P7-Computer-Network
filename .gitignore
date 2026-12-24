@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Campus Probe: private key and local settings
+certs/
+config/probe.ini
